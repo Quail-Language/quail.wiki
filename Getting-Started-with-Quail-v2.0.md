@@ -4,6 +4,8 @@
 
 To begin Quail development, you must install Quail interpreter ( [Download](https://quail-language.github.io/download) ).
 
+Also, a good text editor with Quail syntax support is recommended (e.g. Sublime Text). You can download custom syntax highlighting files from Quail download page.
+
 After doing that, you can write a simple "Hello, world" to test your development environment. Here's a snippet:
 
 ```lua
@@ -1739,7 +1741,66 @@ Here, we use the library and place it into `random` variable. From here we can a
 
 ## Chapter XXII: Creating libraries
 
+In the previous chapter we've learned how to use libraries. Now we will learn how to create them.
+
+Let's return back to our calculator and take the algorithm we've used to calculate the circumference and put it into a function:
+
+```lua
+function circumference(R) {
+    return 2*3.14*R
+}
+```
+
+We can create a library with this function like that:
+
+1. We create a new file (let's name it `mathlib.q`)
+2. We will then write this function in this file
+3. Then, at the very bottom of the file we will return a dictionary that contains our function
+
+So we will get this:
+
+```lua
+function circumference(R) {
+    return 2*3.14*R
+}
+
+return {"circumference": circumference}
+```
+
+Now, in the main file we will write this:
+
+```lua
+use "mathlib.q" = math
+print(math.circumference(4))
+```
+
+And that will work! So basically what `use` command does is that it grabs a file that is specified in quotes, runs it, gets what it returns and whatever is returned is placed into the variable that is specified to the right of equals sign. What's more important is that the library's runtime retains and that means that library function can access other functions in the same library.
+
+Another important thing to understand is that if a library was requested earlier, its return value will be cached and when it's requested another time it won't be ran again and the cached value will be automatically returned.
+
 ## Chapter XXIII: Threading. Asynchronous code
+
+The Quail language supports multithreading in two different ways.
+
+The first is the canonical - explicit threading. You can create a thread using `Thread` class:
+
+```lua
+th = Thread(function(n) {
+    through 0:n as i
+        print(i)
+}, [5])
+th.start()
+```
+
+First argument is a function that will be run asynchronously, the second - list of arguments that will be passed to this function. More info about Thread API is available at Quail Core Docs
+
+The second way to run asynchronous code is to use `async` keyword. If you add this keyword before some construction (for, while, through, function call, etc.) this line construction will be ran asynchronously. For example, if you want to create a perpetual background loop, you can write:
+
+```lua
+async while true {
+     # some background code here
+}
+```
 
 ## Chapter XXIV: Preprocessor
 
