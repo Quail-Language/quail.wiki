@@ -2,9 +2,17 @@
 
 ## Chapter 0: Prerequisties
 
-To begin Quail development, you must install Quail interpreter ( [Download](https://quail-language.github.io/download) ).
+To begin Quail development, you must install Quail interpreter ( [[Download](https://quail-language.github.io/download)](https://quail-language.github.io/download) ).
 
 Also, a good text editor with Quail syntax support is recommended (e.g. Sublime Text). You can download custom syntax highlighting files from Quail download page.
+
+If you installed Quail via installer (or did everything correctly during manual install) you can go to Command line/Terminal/Shell and type:
+
+```
+quail info
+```
+
+It should give you information about currently installed Quail version. If it does, then everything's okay and we can move forward.
 
 After doing that, you can write a simple "Hello, world" to test your development environment. Here's a snippet:
 
@@ -12,7 +20,19 @@ After doing that, you can write a simple "Hello, world" to test your development
 print("Hello, world!")
 ```
 
-Run it. As you can see `print(something)` puts that something into console.
+Write this, save it in a file (let's call it `test.q`). Now you can run it:
+
+```
+quail run path_to_your_quail_code_file.q
+```
+
+For example, if I open terminal in the same folder where `test.q` is located, I can do:
+
+```
+quail run test.q
+```
+
+Run it. As you can see, `print(something)` puts that something into console.
 
 We will use `print(something)` construction a lot, so try to remember how that's written.
 
