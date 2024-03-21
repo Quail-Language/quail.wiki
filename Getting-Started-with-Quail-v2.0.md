@@ -2,7 +2,7 @@
 
 ## Chapter 0: Prerequisties
 
-To begin Quail development, you must install Quail interpreter ( [[Download](https://quail-language.github.io/download)](https://quail-language.github.io/download) ).
+To begin Quail development, you must install Quail interpreter ([Download](https://quail-language.github.io/download)).
 
 Also, a good text editor with Quail syntax support is recommended (e.g. Sublime Text). You can download custom syntax highlighting files from Quail download page.
 
